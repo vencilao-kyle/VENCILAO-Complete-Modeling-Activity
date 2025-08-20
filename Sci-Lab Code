@@ -1,0 +1,55 @@
+// Free fall (differential calculus solution) in SciLab
+clc;
+clear;
+
+// constants
+h0 = 50;       // initial height (m)
+g  = 9.8;      // gravity (m/s^2)
+
+// analytic expressions
+v_func = @(t) -g .* t;
+s_func = @(t) h0 - 0.5 .* g .* t.^2;
+
+// compute at t = 10s
+t_eval = 10;
+v_at_10 = v_func(t_eval);
+s_at_10 = s_func(t_eval);
+
+// time to hit ground
+t_hit = sqrt(2 * h0 / g);
+
+// display results
+disp("Analytic (differential calculus) results:");
+disp("Velocity at t = " + string(t_eval) + " s : " + string(v_at_10) + " m/s  (negative = downward)");
+disp("Position at t = " + string(t_eval) + " s : " + string(s_at_10) + " m");
+disp("Time to hit ground (s) : " + string(t_hit));
+disp("Velocity at impact (m/s) : " + string(v_func(t_hit)));
+
+// create time array from 0 to impact
+dt = 0.01;
+time = 0:dt:t_hit;
+
+// compute arrays
+position = s_func(time);
+velocity = v_func(time);
+
+// Plot position vs time (stops at ground)
+scf(0);
+plot(time, position);
+xlabel("Time (s)");
+ylabel("Height s(t) (m)");
+title("Position vs Time (analytic) - stops at ground");
+xgrid();
+ylim([min(position)-1, h0+1]);
+xlabel("Time (s)");
+
+// Mark impact point
+xstring(t_hit, 0.1*h0, "Impact t = " + string(t_hit) + " s");
+
+// Plot velocity vs time
+scf(1);
+plot(time, velocity);
+xlabel("Time (s)");
+ylabel("Velocity v(t) (m/s)");
+title("Velocity vs Time (analytic)");
+xgrid();
